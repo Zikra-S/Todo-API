@@ -3,10 +3,33 @@ import express from "express";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(express.json());
+
+const todos = [{ id: 1, title: "Learn Express", done: false }];
+let nextId = 2;
+
 app.get("/", (req, res) => {
   res.json({ message: "Todo API is running" });
 });
 
-app.listen(PORT, () => {
+app.get("/todos", (req, res) => {
+  res.json(todos);
+});
+
+app.get("/todos/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const todo = todos.find((t) => t.id === id);
+
+  if (!todo) {
+    return res.status(404).json({ error: "Todo not found" });
+  }
+
+  res.json(todo);
+});
+
+app.listen(PORT, (error) => {
+  if (error) {
+    throw error;
+  }
   console.log(`Server listening on port ${PORT}`);
 });
