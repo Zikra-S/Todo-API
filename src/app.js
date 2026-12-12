@@ -14,6 +14,19 @@ app.get("/", (req, res) => {
 
 app.use("/todos", todosRouter);
 
+app.get("/boom", (req, res) => {
+  throw new Error("Something broke");
+});
+
+app.use((req, res) => {
+  res.status(404).json({ error: "Not found" });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({ error: err.message });
+});
+
 app.listen(PORT, (error) => {
   if (error) {
     throw error;
