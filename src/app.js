@@ -13,6 +13,16 @@ app.get("/", (req, res) => {
 });
 
 app.get("/todos", (req, res) => {
+  const { done } = req.query;
+
+  if (done === "true") {
+    return res.json(todos.filter((t) => t.done === true));
+  }
+
+  if (done === "false") {
+    return res.json(todos.filter((t) => t.done === false));
+  }
+
   res.json(todos);
 });
 
