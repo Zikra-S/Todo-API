@@ -1,9 +1,12 @@
 import express from "express";
+import { logger } from "./middleware/logger.js";
+import { requireKey } from "./middleware/requireKey.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(logger);
 
 const todos = [{ id: 1, title: "Learn Express", done: false }];
 let nextId = 2;
@@ -82,7 +85,7 @@ app.patch("/todos/:id", (req, res) => {
   res.json(todo);
 });
 
-app.delete("/todos/:id", (req, res) => {
+app.delete("/todos/:id", requireKey, (req, res) => {
   const id = Number(req.params.id);
   const index = todos.findIndex((t) => t.id === id);
 
